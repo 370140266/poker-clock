@@ -1,0 +1,53 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: pokerclock
+  main:
+    banner-mode: off
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    url: "jdbc:sqlite:${POKERCLOCK_DB_PATH:./data/pokerclock.db}?journal_mode=WAL&busy_timeout=5000&foreign_keys=on"
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      connection-init-sql: PRAGMA foreign_keys=ON
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/schema.sql
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+pokerclock:
+  admin-password: ${POKERCLOCK_ADMIN_PASSWORD:poker123}
+  token-ttl-hours: 8
+
+logging:
+  charset:
+    console: UTF-8
+  level:
+    root: info
+    com.pokerclock: info

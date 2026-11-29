@@ -1,0 +1,129 @@
+/* ============ 无侧栏模式（投屏 / 手机公开页） ============ */
+.layout.bare-mode .sidebar,
+.layout.bare-mode .topbar { display: none !important; }
+.layout.bare-mode .main-wrap { height: 100%; }
+.main-content.bare-content { padding: 0 !important; overflow-y: auto; }
+
+.clock-page.clock-screen-mode {
+  height: 100vh;
+  min-height: 0;
+  padding: 10px;
+  gap: 0;
+}
+.clock-screen-mode .clock-stage { min-height: 0; padding: 26px 32px 28px; }
+.clock-screen-mode .clock-timer { font-size: clamp(96px, 13.5vw, 260px); }
+@media (max-width: 900px) {
+  .clock-screen-mode { padding: 6px; }
+  .clock-screen-mode .clock-stage { padding: 16px 14px; }
+}
+
+/* ============ 扫码公开页（报名 / 积分） ============ */
+.public-page {
+  min-height: 100vh;
+  padding: 28px 16px 38px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    radial-gradient(760px 460px at 50% -8%, rgba(24, 163, 115, .16), transparent 62%),
+    radial-gradient(520px 340px at 50% 108%, rgba(216, 180, 74, .07), transparent 58%),
+    var(--bg);
+}
+.public-page-inner { width: 100%; max-width: 460px; }
+.public-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 20px; }
+.public-brand .brand-mark { width: 46px; height: 46px; font-size: 27px; }
+.public-brand-name { font-size: 17px; font-weight: 700; letter-spacing: .03em; }
+.public-brand-sub { color: var(--muted); font-size: 11px; margin-top: 3px; letter-spacing: .14em; }
+.public-card {
+  background: linear-gradient(180deg, rgba(24, 37, 30, .96), rgba(13, 21, 17, .98));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, .5);
+  padding: 24px 22px;
+  min-height: 220px;
+}
+.public-empty { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--muted); text-align: center; }
+.public-empty-icon { font-size: 46px; color: #2f4238; line-height: 1; }
+.public-empty-small { min-height: 90px; }
+.public-foot { text-align: center; color: var(--muted-2); font-size: 11px; margin-top: 18px; line-height: 1.7; }
+
+.public-event-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.public-event-status { color: var(--muted); font-size: 12px; }
+.public-event-title { font-size: 23px; font-weight: 700; line-height: 1.3; margin: 12px 0 8px; }
+.public-event-meta { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
+
+.public-cost-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0 10px; }
+.public-cost-item { background: rgba(8, 14, 11, .45); border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 8px; text-align: center; }
+.public-cost-item span { display: block; color: var(--muted-2); font-size: 11px; margin-bottom: 6px; }
+.public-cost-item strong { font-size: 17px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.public-total { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px 2px; border-top: 1px dashed var(--line); margin-top: 8px; }
+.public-total span { color: var(--muted); font-size: 12px; }
+.public-total strong { color: var(--gold); font-size: 22px; font-variant-numeric: tabular-nums; }
+
+.public-closed { margin-top: 18px; padding: 16px; border-radius: 11px; border: 1px solid rgba(224, 93, 93, .28); background: rgba(224, 93, 93, .08); color: #f0b7b7; text-align: center; line-height: 1.7; }
+.public-closed-title { font-weight: 700; color: var(--red); margin-bottom: 4px; }
+.public-closed-hint { color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+.public-form { margin-top: 20px; }
+.public-form .el-form-item { margin-bottom: 16px; }
+.public-form .el-form-item__label { color: #b9c9c0 !important; font-size: 12px !important; padding-bottom: 4px !important; }
+.public-form .el-textarea__inner { padding-bottom: 24px; }
+.public-form .el-input__count { background: #132019; color: var(--muted-2); }
+.public-form .el-alert { margin: 14px 0 16px; }
+.public-submit { width: 100%; height: 46px; font-size: 15px; letter-spacing: .06em; margin-top: 14px; }
+
+.public-success { text-align: center; padding: 18px 4px 8px; }
+.public-success-icon { width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; color: #08110c; background: linear-gradient(145deg, #4fd3a4, #16956a); box-shadow: 0 10px 30px rgba(24, 163, 115, .3); }
+.public-success-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+.public-success-text { color: #c4d3ca; line-height: 1.8; }
+.public-success-hint { color: var(--muted); font-size: 12px; line-height: 1.7; margin-top: 12px; }
+.public-actions { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+
+/* 积分公开页 */
+.public-points-page .public-page-inner { max-width: 500px; }
+.points-hero { text-align: center; padding: 8px 0 22px; border-bottom: 1px solid var(--line-soft); }
+.points-hero-label { color: var(--muted-2); font-size: 11px; letter-spacing: .2em; }
+.points-hero-name { font-size: 22px; font-weight: 700; margin: 8px 0 14px; }
+.points-hero-balance { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+.points-number { font-size: 56px; line-height: 1; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.points-unit { color: var(--muted); font-size: 13px; }
+.points-hero-sub { color: var(--muted-2); font-size: 11px; margin-top: 12px; }
+.points-history-head { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 6px; }
+.points-history { display: flex; flex-direction: column; }
+.points-history-row { display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--line-soft); }
+.points-history-row:last-child { border-bottom: none; }
+.points-history-main { flex: 1; min-width: 0; }
+.points-history-reason { font-size: 13px; line-height: 1.5; word-break: break-word; }
+.points-history-time { color: var(--muted-2); font-size: 11px; margin-top: 4px; }
+.points-history-side { text-align: right; flex: 0 0 auto; }
+.points-delta { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.points-delta.is-plus { color: var(--green); }
+.points-delta.is-minus { color: var(--red); }
+.points-after { color: var(--muted-2); font-size: 11px; margin-top: 3px; }
+
+/* ============ 积分管理 / 报名审核 ============ */
+.registration-panel { margin-bottom: 18px; }
+.registration-panel .el-table { margin-top: 2px; }
+.pending-tab-badge .el-badge__content { top: 7px !important; }
+.points-balance-cell { color: var(--gold); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.adjust-user-line { display: flex; align-items: baseline; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(8, 14, 11, .45); border: 1px solid var(--line-soft); margin-bottom: 18px; }
+.quick-delta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.quick-delta .el-button + .el-button { margin-left: 0; }
+.preview-balance { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.qr-dialog { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.qr-event-name, .qr-user-name { font-size: 16px; font-weight: 700; }
+.qr-user-balance { color: var(--gold); font-size: 13px; }
+.qr-box { min-width: 240px; min-height: 240px; padding: 10px; background: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.qr-box img, .qr-box canvas { display: block; }
+.qr-url { color: var(--muted); font-size: 11px; line-height: 1.6; word-break: break-all; max-width: 100%; }
+.approve-target { padding: 12px 14px; border: 1px solid var(--line-soft); border-radius: 10px; background: rgba(8, 14, 11, .4); margin-bottom: 18px; display: flex; flex-direction: column; gap: 4px; }
+.approve-name { font-size: 17px; font-weight: 700; }
+
+@media (max-width: 560px) {
+  .public-page { padding: 18px 12px 30px; }
+  .public-card { padding: 20px 16px; border-radius: 15px; }
+  .public-event-title { font-size: 20px; }
+  .points-number { font-size: 48px; }
+  .points-history-row { padding: 11px 0; }
+}

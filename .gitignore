@@ -1,0 +1,15 @@
+target/
+*.iml
+.idea/
+.vscode/
+data/
+*.db
+*.db-shm
+*.db-wal
+*.log
+.DS_Store
+node_modules/
+packaging/build/
+packaging/cache/
+packaging/assets/pokerclock.ico
+dist/

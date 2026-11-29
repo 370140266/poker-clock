@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0f0e">
+  <title>PokerClock</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/element-ui/index.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/public-pages.css">
+</head>
+<body>
+  <div id="app" v-cloak>
+    <div class="boot-loading">
+      <div class="boot-logo">♠</div>
+      <div>PokerClock 正在加载…</div>
+    </div>
+  </div>
+
+  <script type="text/x-template" id="app-template">
+    <div class="app-root">
+      <div class="layout" :class="{ 'cinema-mode': cinema, 'bare-mode': bare }">
+        <aside class="sidebar">
+          <div class="brand">
+            <div class="brand-mark">♠</div>
+            <div class="brand-text">
+              <div class="brand-name">PokerClock</div>
+              <div class="brand-club">{{ clubName }}</div>
+            </div>
+          </div>
+          <el-menu class="side-menu" :default-active="activeMenu" router :collapse="false">
+            <el-menu-item index="/clock">
+              <i class="el-icon-video-camera-solid"></i>
+              <span slot="title">大屏计时</span>
+            </el-menu-item>
+            <el-menu-item index="/tournaments">
+              <i class="el-icon-trophy"></i>
+              <span slot="title">赛事管理</span>
+            </el-menu-item>
+            <el-menu-item index="/players">
+              <i class="el-icon-user-solid"></i>
+              <span slot="title">玩家</span>
+            </el-menu-item>
+            <el-menu-item index="/points">
+              <i class="el-icon-coin"></i>
+              <span slot="title">积分</span>
+            </el-menu-item>
+            <el-menu-item index="/history">
+              <i class="el-icon-data-line"></i>
+              <span slot="title">历史统计</span>
+            </el-menu-item>
+            <el-menu-item index="/tools">
+              <i class="el-icon-suitcase"></i>
+              <span slot="title">扑克工具</span>
+            </el-menu-item>
+            <el-menu-item index="/templates">
+              <i class="el-icon-collection"></i>
+              <span slot="title">模板管理</span>
+            </el-menu-item>
+            <el-menu-item index="/settings">
+              <i class="el-icon-setting"></i>
+              <span slot="title">系统设置</span>
+            </el-menu-item>
+          </el-menu>
+          <div class="sidebar-foot">
+            <div class="server-state">
+              <span class="dot" :class="{ online: healthOk }"></span>
+              {{ healthOk ? '服务在线' : '连接中断' }}
+            </div>
+            <div class="version">PokerClock v1.0 · {{ admin ? '管理员' : '只读' }}</div>
+          </div>
+        </aside>
+
+        <div class="main-wrap">
+          <header class="topbar">
+            <div class="topbar-left">
+              <div class="page-title">{{ pageTitle }}</div>
+              <div class="breadcrumb-hint">{{ clubName }} · 德州扑克赛事管理</div>
+            </div>
+            <div class="topbar-right">
+              <span class="header-clock">{{ currentTimeText }}</span>
+              <el-button size="small" icon="el-icon-monitor" @click="goClock">大屏</el-button>
+              <el-dropdown v-if="admin" trigger="click" @command="handleAdminCommand">
+                <span class="admin-chip">
+                  <i class="el-icon-user-solid"></i> 管理员 <i class="el-icon-arrow-down"></i>
+                </span>
+                <el-dropdown-menu slot="dropdown">
+                  <el-dropdown-item command="settings">系统设置</el-dropdown-item>
+                  <el-dropdown-item command="logout" divided>退出登录</el-dropdown-item>
+                </el-dropdown-menu>
+              </el-dropdown>
+              <el-button v-else size="small" type="primary" icon="el-icon-lock" @click="openLogin()">
+                管理员登录
+              </el-button>
+            </div>
+          </header>
+
+          <main class="main-content" :class="{ 'bare-content': bare }">
+            <router-view/>
+          </main>
+        </div>
+      </div>
+
+      <el-dialog
+        title="管理员登录"
+        :visible.sync="loginVisible"
+        width="400px"
+        append-to-body
+        custom-class="login-dialog"
+        :close-on-click-modal="false"
+        @closed="onLoginDialogClosed">
+        <div class="login-logo">♠</div>
+        <p class="login-tip">管理操作需要验证管理员口令。展示页仍可匿名访问。</p>
+        <el-input
+          v-model="password"
+          type="password"
+          show-password
+          placeholder="请输入管理员口令"
+          prefix-icon="el-icon-lock"
+          @keyup.enter.native="submitLogin"
+          autofocus>
+        </el-input>
+        <div class="login-error" v-if="loginError">{{ loginError }}</div>
+        <p class="login-hint">默认口令 poker123，可通过环境变量 POKERCLOCK_ADMIN_PASSWORD 修改。</p>
+        <span slot="footer">
+          <el-button @click="loginVisible = false">取消</el-button>
+          <el-button type="primary" :loading="loggingIn" @click="submitLogin">登录</el-button>
+        </span>
+      </el-dialog>
+
+      <div class="cinema-exit" v-if="cinema">
+        <el-button size="small" icon="el-icon-close" @click="exitCinema">退出影院模式</el-button>
+      </div>
+    </div>
+  </script>
+
+  <script src="vendor/vue.min.js"></script>
+  <script src="vendor/vue-router.min.js"></script>
+  <script src="vendor/axios.min.js"></script>
+  <script src="vendor/element-ui/index.js"></script>
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/clock.js"></script>
+  <script src="js/pages/tournaments.js"></script>
+  <script src="js/pages/tournament-detail.js"></script>
+  <script src="js/pages/players.js"></script>
+  <script src="js/pages/points.js"></script>
+  <script src="js/pages/public-register.js"></script>
+  <script src="js/pages/public-points.js"></script>
+  <script src="js/pages/stats.js"></script>
+  <script src="js/pages/tools.js"></script>
+  <script src="js/pages/templates.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
